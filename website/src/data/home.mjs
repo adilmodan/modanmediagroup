@@ -31,7 +31,7 @@ const stages = [
 ];
 
 const faqs = [
-  ['What exactly do you do?', 'Three things: I build websites, I consult on AI and tech (including setting up personal AI agents), and I help people set up and distribute podcasts. You can hire me for one or all three.'],
+  ['What exactly do you do?', 'Three things: I build websites (and set up Google Business Profiles), I consult on AI and tech (including setting up personal AI agents), and I help people set up and distribute podcasts. You can hire me for one or all three.'],
   ['Who do you work with?', 'Mostly small businesses, nonprofits, and individuals. I’m based in the San Francisco Bay Area, and most of the work happens over calls and email, so you don’t need to be local.'],
   ['How much does it cost?', 'It depends on the project. You’ll get a fixed price in writing before I start. AI consultation calls are a paid session with a set price you’ll see when you book.'],
   ['Do you take on work outside these three things?', 'Sometimes. If you need other tech help, a company audio newsletter, or an internal podcast, email me and we’ll see if it’s a good fit.'],

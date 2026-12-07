@@ -73,17 +73,19 @@ who it's for, what's included, and its price. Edit it, run `node build.mjs`
 
 | Field | What it does |
 |---|---|
-| `price` | Leave `""` to show "Fixed quote", or write it as it should read: `"$2,500"`, `"From $1,200"` |
-| `priceNote` | Small line under the price (`"per month"`, `"per episode"`). Leave `""` for the default |
-| `startingPrice` | Per service. Shown on the homepage service card and the service page hero, e.g. `"From $1,500"`. `""` hides it |
-| `billing` | `"one-time"` or `"monthly"` (changes the default price note) |
+| `from` / `to` | The price, as plain numbers. `from` only → **From $1,500**. Both → **$1,500–$3,000**. Same number in both → **$1,500**. Both blank → **Contact for pricing** |
+| `priceNote` | Small line under the price (`"per month"`, `"per episode"`). Blank = `one-time` / `per month` once priced, nothing while unpriced |
+| `startingPrice` | Per service. Leave blank and it's worked out from the lowest one-time `from` (shown on the homepage card and service hero). Type text to override it |
+| `emptyPriceLabel` | What to show while unpriced instead of "Contact for pricing" (the consultation call shows "Paid call") |
+| `billing` | `"one-time"` or `"monthly"` |
 | `featured` / `flag` | Highlights one package per service, with a label such as "Start here" |
-| `emptyPriceLabel` | What to show instead of "Fixed quote" while the price is blank (the consultation call shows "Paid call") |
 | `buttonLabel` | Button text (default: "Ask about …") |
+
+Typos fail the build with a clear message (e.g. `"abc" is not a valid price`, or a `to` lower than `from`), so a bad price never goes live.
 
 The full list of services:
 
-- **Websites:** Starter site · Full website · Website care (monthly)
+- **Websites:** Starter site · Full website · Google Business Profile (from $350/month) · Website care (monthly)
 - **AI & tech consulting:** AI consultation call (paid) · Personal AI agent setup · Business AI setup · Team AI training · Other tech help (extra)
 - **Podcast consulting:** Podcast setup · Publishing & distribution (monthly) · Social clips (monthly) · Podcast consulting (extra)
 
@@ -140,7 +142,7 @@ page source.
 - **Live URLs** for the three projects (`url` in `src/data/work.mjs`).
 - **Photo of Adil** on the About page (the labeled "AM" portrait), and the
   "AM" avatars in buttons and CTAs.
-- **Prices:** every package shows "Fixed quote" until you fill in
+- **Prices:** every package shows "Contact for pricing" until you fill in
   `services-and-prices.json`.
 - **Booking:** "Book a consultation call" opens the contact form with the
   request pre-filled. If you use Calendly or Cal.com, the link can replace it.

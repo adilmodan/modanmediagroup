@@ -14,14 +14,14 @@ export const services = [
   {
     slug: 'website-design',
     name: 'Websites',
-    menuDesc: 'Clean, quick websites you can update yourself.',
+    menuDesc: 'Websites you can update yourself, plus Google Business Profiles.',
     icon: 'layout',
     viz: 'web',
     kicker: 'Website design and build',
     metaDescription:
-      'Website design and build for small businesses, nonprofits, and creators in the San Francisco Bay Area. Quick, mobile-friendly sites you can update yourself.',
+      'Website design and build for small businesses, nonprofits, and creators in the San Francisco Bay Area, plus monthly Google Business Profile (Google My Business) management.',
     h1: 'A website you’re proud to send people to.',
-    lead: 'I design and build websites for small businesses, nonprofits, and creators. They load fast, work well on phones, and you can update them yourself once I hand them over.',
+    lead: 'I design and build websites for small businesses, nonprofits, and creators. They load fast, work well on phones, and you can update them yourself once I hand them over. I can also look after your Google Business Profile each month, so you show up properly on Google and Maps.',
     problem: {
       intro: 'Most people get in touch for one of these reasons.',
       cards: [
@@ -80,6 +80,8 @@ export const services = [
       ['Do you write the words?', 'I’ll help. I can draft the copy from a conversation with you, or tidy up what you already have.'],
       ['Can you fix my current site instead?', 'Often, yes. Send me the link and I’ll tell you honestly whether it’s worth fixing or better to start fresh.'],
       ['What do I own at the end?', 'All of it: the site, the design files, the domain, and every login.'],
+      ['Can you help with Google My Business?', 'Yes. It’s called Google Business Profile now, and it’s a monthly service. I set it up or clean it up first, then keep your hours, services, photos, and posts current and help you get and reply to reviews.'],
+      ['Can you get me to the top of Google Maps?', 'Nobody can honestly promise that. What I can do is make sure your profile is complete, accurate, and set up the way Google expects, which gives you the best chance.'],
     ],
   },
 
@@ -91,7 +93,7 @@ export const services = [
     viz: 'ai',
     kicker: 'AI and tech help for businesses and individuals',
     metaDescription:
-      'AI and tech consulting in the San Francisco Bay Area: paid consultation calls, personal AI agent setup, AI tools for your business, and team training.',
+      'AI and tech consulting in the San Francisco Bay Area: paid consultation calls, personal AI agent setup, AI tools for your business, and AI workshops for teams.',
     h1: 'Find out where AI actually helps, then get it set up.',
     lead: 'I help business owners, teams, and individuals use AI in ways that save real time. That could be a single consultation call, a personal AI agent that helps with your email and calendar, or tools set up across your business.',
     cta: { label: 'Book a consultation call', package: 'ai-consultation' },
@@ -252,24 +254,70 @@ const findPackage = (svc, id) => {
 };
 
 /** Price block text for a package or extra. */
+/**
+ * Read a price field from the JSON: accepts 1500, "1500", "$1,500", or "" (unset).
+ * Returns a number or null. Throws on anything else so typos fail the build
+ * instead of quietly showing the wrong price.
+ */
+function parsePrice(value, where) {
+  if (value === undefined || value === null) return null;
+  const raw = String(value).trim();
+  if (raw === '') return null;
+  const n = Number(raw.replace(/[$,\s]/g, ''));
+  if (!Number.isFinite(n) || n < 0) throw new Error(`services-and-prices.json: "${raw}" is not a valid price (${where})`);
+  return n;
+}
+
+const money = (n) => `$${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+
+/** Price block text for a package or extra: "From $X", "$X–$Y", "$X", or the blank label. */
 export function priceText(p) {
-  const price = (p.price || '').trim();
-  const note = (p.priceNote || '').trim();
-  const fallback = price
+  const from = parsePrice(p.from, `${p.id}.from`);
+  const to = parsePrice(p.to, `${p.id}.to`);
+  if (from === null && to !== null) throw new Error(`services-and-prices.json: ${p.id} has a "to" price but no "from"`);
+  if (from !== null && to !== null && to < from) throw new Error(`services-and-prices.json: ${p.id} "to" (${to}) is lower than "from" (${from})`);
+
+  let amount;
+  if (from === null) amount = (p.emptyPriceLabel || 'Contact for pricing').trim();
+  else if (to === null) amount = `From ${money(from)}`;
+  else if (to === from) amount = money(from);
+  else amount = `${money(from)}–${money(to)}`;
+
+  const priced = from !== null;
+  const fallback = priced
     ? p.billing === 'monthly' ? 'per month' : 'one-time'
-    : p.billing === 'monthly' ? 'monthly, cancel anytime' : 'quoted before work starts';
-  return { amount: price || (p.emptyPriceLabel || 'Fixed quote').trim(), note: note || fallback };
+    : p.billing === 'monthly' ? 'monthly plan' : '';
+  return { amount, note: (p.priceNote || '').trim() || fallback, priced };
 }
 
 /** Contact link that pre-fills the form with the service and package. */
 const contactHref = (svc, pkgName) =>
   `{{root}}contact.html?service=${svc.slug}&amp;package=${encodeURIComponent(pkgName)}`;
 
+/**
+ * A service's starting price: the typed override if there is one, otherwise
+ * "From $X" using the lowest one-time "from" across its packages. If only
+ * monthly packages are priced, it shows "From $X/month". Blank if nothing is priced.
+ */
+function serviceStartingPrice(svc) {
+  if (svc.startingPrice) return svc.startingPrice;
+  const lowest = (billing) =>
+    svc.packages
+      .filter((p) => (p.billing === 'monthly') === (billing === 'monthly'))
+      .map((p) => parsePrice(p.from, `${p.id}.from`))
+      .filter((n) => n !== null);
+  const oneTime = lowest('one-time');
+  if (oneTime.length) return `From ${money(Math.min(...oneTime))}`;
+  const monthly = lowest('monthly');
+  return monthly.length ? `From ${money(Math.min(...monthly))}/month` : '';
+}
+
 /** Starting price badge ({{startingPrice:slug}}), blank when unset. */
 export function startingPriceHtml(slug) {
   const svc = services.find((x) => x.slug === slug);
   if (!svc) throw new Error(`Unknown service ${slug}`);
-  return svc.startingPrice ? `<span class="service-card__price">${esc(svc.startingPrice)}</span>` : '';
+  const text = serviceStartingPrice(svc);
+  return text ? `<span class="service-card__price">${esc(text)}</span>` : '';
 }
 
 // The "work" band only appears on services that have real projects.
@@ -410,7 +458,7 @@ function renderPackages(s) {
           <p class="package__kicker">${esc(s.name)}</p>
           <h3 class="h3">${esc(p.name)}</h3>
           <p class="package__for">${esc(p.for)}</p>
-          <div class="package__price"><span class="package__amount">${esc(price.amount)}</span><span class="package__per">${esc(price.note)}</span></div>
+          <div class="package__price"><span class="package__amount">${esc(price.amount)}</span>${price.note ? `<span class="package__per">${esc(price.note)}</span>` : ''}</div>
           <ul class="package__list">${p.includes.map((it) => `<li>{{icon:check}}${esc(it)}</li>`).join('')}</ul>
           <a class="btn ${p.featured ? 'btn--primary' : 'btn--outline'} btn--block" href="${contactHref(s, p.name)}">
             <span>${esc(p.buttonLabel || `Ask about ${p.name.toLowerCase()}`)}</span><span class="btn__arrow">{{icon:arrow}}</span>
@@ -427,7 +475,7 @@ function renderPackages(s) {
           <p>${esc(noteText[1])}</p>
         </div>
         <div class="packages-note__action">
-          ${(note.price || '').trim() ? `<span class="packages-note__price">${esc(priceText(note).amount)} <small>${esc(priceText(note).note)}</small></span>` : ''}
+          ${priceText(note).priced ? `<span class="packages-note__price">${esc(priceText(note).amount)} <small>${esc(priceText(note).note)}</small></span>` : ''}
           <a class="btn btn--outline" href="${contactHref(s, note.name)}">Ask about ${esc(note.name.toLowerCase())} {{icon:arrow}}</a>
         </div>
       </div>` : ''}
@@ -449,7 +497,7 @@ export function renderServicePage(s) {
         <p class="hero__kicker">${esc(s.kicker)}</p>
         <h1 class="h1">${esc(s.h1)}</h1>
         <p class="hero__lead">${esc(s.lead)}</p>
-        ${s.startingPrice ? `<p class="hero__price">${esc(s.startingPrice)}</p>` : ''}
+        ${serviceStartingPrice(s) ? `<p class="hero__price">${esc(serviceStartingPrice(s))}</p>` : ''}
         <div class="btn-row">
           ${ctaPkg ? `<a class="btn btn--primary btn--lg" href="${contactHref(s, ctaPkg.name)}">
             <span class="avatar avatar--btn" aria-hidden="true">AM</span>

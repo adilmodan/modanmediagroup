@@ -1,10 +1,13 @@
 {
   "_howToUse": [
-    "This file is the one place to edit services and prices. Run `node build.mjs` (or push to GitHub) and every page updates.",
-    "price: leave \"\" to show \"Fixed quote\". Or write it the way it should read, e.g. \"$2,500\", \"From $1,200\", or \"$150\".",
-    "emptyPriceLabel: optional. What to show instead of \"Fixed quote\" while price is blank (used for the paid consultation call).",
-    "priceNote: the small line under the price, e.g. \"one-time\", \"per month\", or \"per episode\". Leave \"\" for the default (\"quoted before work starts\", or \"monthly, cancel anytime\" for monthly packages).",
-    "startingPrice: shown on the homepage service card and the service page hero, e.g. \"From $1,500\". Leave \"\" to hide it.",
+    "This file is the one place to edit services and prices. Save it, then run `node build.mjs` or push to GitHub, and every page updates.",
+    "PRICES: each package has \"from\" and \"to\". Just type the number, no $ or commas needed, e.g. \"from\": 1500.",
+    "  Starting price only: \"from\": 1500, \"to\": \"\"  -> shows \"From $1,500\".",
+    "  Range: \"from\": 1500, \"to\": 3000  -> shows \"$1,500–$3,000\".",
+    "  Exact price: set \"from\" and \"to\" to the same number -> shows \"$1,500\".",
+    "  Leave both \"\" -> shows \"Contact for pricing\" (or the emptyPriceLabel, e.g. \"Paid call\").",
+    "priceNote: the small line under the price, e.g. \"per month\" or \"per episode\". Leave \"\" for the default: \"one-time\" / \"per month\" once a price is set, or nothing (\"monthly plan\" for monthly packages) while blank.",
+    "startingPrice (per service): leave \"\" and it's worked out automatically from the lowest \"from\" in that service (shown on the homepage card and the service page hero). Type text like \"From $900\" to override it.",
     "billing: \"one-time\" or \"monthly\". featured: true highlights one package per service. flag: the small label on the featured package.",
     "extras: shown as a 'need something else?' box under the packages.",
     "Don't change the \"id\" values: the pages use them to find each service."
@@ -26,7 +29,8 @@
             "Set up on your domain"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": 1500,
+          "to": "",
           "priceNote": ""
         },
         {
@@ -41,10 +45,27 @@
             "Launch and a walkthrough"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": "",
+          "to": "",
           "priceNote": "",
           "featured": true,
           "flag": "Most complete"
+        },
+        {
+          "id": "google-business-profile",
+          "name": "Google Business Profile",
+          "for": "I look after your Google profile every month so you show up properly on Google and Maps.",
+          "includes": [
+            "Profile set up, claimed, or cleaned up to start",
+            "Hours, services, and photos kept up to date",
+            "Regular posts and updates",
+            "Help getting and replying to reviews"
+          ],
+          "billing": "monthly",
+          "from": 350,
+          "to": "",
+          "priceNote": "",
+          "buttonLabel": "Ask about Google Business Profile"
         },
         {
           "id": "website-care",
@@ -57,7 +78,8 @@
             "Email me whenever you need something"
           ],
           "billing": "monthly",
-          "price": "",
+          "from": 350,
+          "to": "",
           "priceNote": ""
         }
       ]
@@ -78,7 +100,8 @@
             "A short written summary afterward"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": "",
+          "to": "",
           "priceNote": "price confirmed when you book",
           "featured": true,
           "flag": "Start here",
@@ -96,7 +119,8 @@
             "A walkthrough and a follow-up check-in"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": 500,
+          "to": "",
           "priceNote": "",
           "buttonLabel": "Ask about a personal AI agent"
         },
@@ -111,13 +135,14 @@
             "Moving off old systems if needed"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": "",
+          "to": "",
           "priceNote": "",
           "buttonLabel": "Ask about business setup"
         },
         {
           "id": "team-ai-training",
-          "name": "Team AI training",
+          "name": "AI Team Workshop",
           "for": "Get your team comfortable using AI, safely.",
           "includes": [
             "What AI is good at, and where it gets things wrong",
@@ -126,9 +151,10 @@
             "Practice with your team’s real tasks"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": 1500,
+          "to": "",
           "priceNote": "",
-          "buttonLabel": "Ask about team training"
+          "buttonLabel": "Ask about the workshop"
         }
       ],
       "extras": [
@@ -136,7 +162,8 @@
           "id": "other-tech",
           "name": "Other tech help",
           "for": "Tech questions that aren't about AI.",
-          "price": "",
+          "from": "",
+          "to": "",
           "priceNote": ""
         }
       ]
@@ -157,7 +184,8 @@
             "Listed on the other directories"
           ],
           "billing": "one-time",
-          "price": "",
+          "from": 500,
+          "to": "",
           "priceNote": ""
         },
         {
@@ -171,7 +199,8 @@
             "Released on your schedule"
           ],
           "billing": "monthly",
-          "price": "",
+          "from": 350,
+          "to": "",
           "priceNote": "",
           "featured": true,
           "flag": "Ongoing"
@@ -187,7 +216,8 @@
             "Captions on every clip"
           ],
           "billing": "monthly",
-          "price": "",
+          "from": 750,
+          "to": "",
           "priceNote": ""
         }
       ],
@@ -196,7 +226,8 @@
           "id": "podcast-consulting",
           "name": "Podcast consulting",
           "for": "Format, equipment, recording setup, guests, and growing an audience.",
-          "price": "",
+          "from": "",
+          "to": "",
           "priceNote": ""
         }
       ]

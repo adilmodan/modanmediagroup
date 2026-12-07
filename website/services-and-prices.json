@@ -1,0 +1,205 @@
+{
+  "_howToUse": [
+    "This file is the one place to edit services and prices. Run `node build.mjs` (or push to GitHub) and every page updates.",
+    "price: leave \"\" to show \"Fixed quote\". Or write it the way it should read, e.g. \"$2,500\", \"From $1,200\", or \"$150\".",
+    "emptyPriceLabel: optional. What to show instead of \"Fixed quote\" while price is blank (used for the paid consultation call).",
+    "priceNote: the small line under the price, e.g. \"one-time\", \"per month\", or \"per episode\". Leave \"\" for the default (\"quoted before work starts\", or \"monthly, cancel anytime\" for monthly packages).",
+    "startingPrice: shown on the homepage service card and the service page hero, e.g. \"From $1,500\". Leave \"\" to hide it.",
+    "billing: \"one-time\" or \"monthly\". featured: true highlights one package per service. flag: the small label on the featured package.",
+    "extras: shown as a 'need something else?' box under the packages.",
+    "Don't change the \"id\" values: the pages use them to find each service."
+  ],
+  "services": [
+    {
+      "id": "website-design",
+      "name": "Websites",
+      "startingPrice": "",
+      "packages": [
+        {
+          "id": "starter-site",
+          "name": "Starter site",
+          "for": "A new business, or anyone who needs a simple site that looks good.",
+          "includes": [
+            "Home, services, about, and contact pages",
+            "Works well on phones",
+            "Contact form",
+            "Set up on your domain"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": ""
+        },
+        {
+          "id": "full-website",
+          "name": "Full website",
+          "for": "A business that has outgrown its current site.",
+          "includes": [
+            "A page plan built around your customers",
+            "Custom design for every page",
+            "Help with the words",
+            "Easy for you to edit",
+            "Launch and a walkthrough"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": "",
+          "featured": true,
+          "flag": "Most complete"
+        },
+        {
+          "id": "website-care",
+          "name": "Website care",
+          "for": "I keep your site updated after it launches.",
+          "includes": [
+            "Text, photo, and page updates",
+            "Hosting and uptime checks",
+            "Small design changes",
+            "Email me whenever you need something"
+          ],
+          "billing": "monthly",
+          "price": "",
+          "priceNote": ""
+        }
+      ]
+    },
+    {
+      "id": "ai-consulting",
+      "name": "AI & tech consulting",
+      "startingPrice": "",
+      "packages": [
+        {
+          "id": "ai-consultation",
+          "name": "AI consultation call",
+          "for": "Talk through where AI fits in your work or business.",
+          "includes": [
+            "A focused call with me",
+            "Where AI can save you time",
+            "Which tools to use, and which to skip",
+            "A short written summary afterward"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": "price confirmed when you book",
+          "featured": true,
+          "flag": "Start here",
+          "buttonLabel": "Book a consultation call",
+          "emptyPriceLabel": "Paid call"
+        },
+        {
+          "id": "personal-ai-agent",
+          "name": "Personal AI agent setup",
+          "for": "An AI assistant set up around your own work and life.",
+          "includes": [
+            "A call to learn how you work",
+            "An assistant connected to the apps you already use",
+            "Help with email, scheduling, research, and reminders",
+            "A walkthrough and a follow-up check-in"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": "",
+          "buttonLabel": "Ask about a personal AI agent"
+        },
+        {
+          "id": "business-ai-setup",
+          "name": "Business AI setup",
+          "for": "AI tools and workflows that save your business time.",
+          "includes": [
+            "A look at where your time goes",
+            "Tools picked to fit your budget",
+            "Workflows that connect your apps",
+            "Moving off old systems if needed"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": "",
+          "buttonLabel": "Ask about business setup"
+        },
+        {
+          "id": "team-ai-training",
+          "name": "Team AI training",
+          "for": "Get your team comfortable using AI, safely.",
+          "includes": [
+            "What AI is good at, and where it gets things wrong",
+            "Writing prompts that work",
+            "What’s safe to share and what isn’t",
+            "Practice with your team’s real tasks"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": "",
+          "buttonLabel": "Ask about team training"
+        }
+      ],
+      "extras": [
+        {
+          "id": "other-tech",
+          "name": "Other tech help",
+          "for": "Tech questions that aren't about AI.",
+          "price": "",
+          "priceNote": ""
+        }
+      ]
+    },
+    {
+      "id": "podcasts",
+      "name": "Podcast consulting",
+      "startingPrice": "",
+      "packages": [
+        {
+          "id": "podcast-setup",
+          "name": "Podcast setup",
+          "for": "Get a new show online and listed everywhere.",
+          "includes": [
+            "Podcast website",
+            "RSS feed and hosting",
+            "Spotify, Apple Podcasts, and YouTube",
+            "Listed on the other directories"
+          ],
+          "billing": "one-time",
+          "price": "",
+          "priceNote": ""
+        },
+        {
+          "id": "publishing-distribution",
+          "name": "Publishing & distribution",
+          "for": "Every episode uploaded, published, and sent out.",
+          "includes": [
+            "Uploads to every platform",
+            "Titles, descriptions, and thumbnails",
+            "Show notes",
+            "Released on your schedule"
+          ],
+          "billing": "monthly",
+          "price": "",
+          "priceNote": "",
+          "featured": true,
+          "flag": "Ongoing"
+        },
+        {
+          "id": "social-clips",
+          "name": "Social clips",
+          "for": "Short clips from each episode, posted for you.",
+          "includes": [
+            "Clips cut from each episode",
+            "Posted to YouTube and Instagram",
+            "Posted to TikTok and Facebook",
+            "Captions on every clip"
+          ],
+          "billing": "monthly",
+          "price": "",
+          "priceNote": ""
+        }
+      ],
+      "extras": [
+        {
+          "id": "podcast-consulting",
+          "name": "Podcast consulting",
+          "for": "Format, equipment, recording setup, guests, and growing an audience.",
+          "price": "",
+          "priceNote": ""
+        }
+      ]
+    }
+  ]
+}

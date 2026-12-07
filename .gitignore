@@ -1,0 +1,10 @@
+# Reference material used to design the site. Kept locally, not committed.
+goodspeed-reference.md
+modan-media-group-brief.md
+screenshots/
+
+# Build output and local files
+website/dist/
+node_modules/
+.vercel
+.DS_Store

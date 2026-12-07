@@ -1,0 +1,161 @@
+<!--meta {"description": "Modan Media Group is Adil Modan’s consultancy in the San Francisco Bay Area. I build websites, help people get set up with AI, and help podcasts get set up and distributed.", "nav": "home", "bodyClass": "has-dark-hero"} -->
+
+  <!-- HERO -->
+  <section class="hero hero--home">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy" data-reveal>
+        <p class="hero__chip">{{icon:pin}}Based in the San Francisco Bay Area</p>
+        <h1 class="h1 h1--hero">I help you build a website, get set up with AI, and launch a podcast.</h1>
+        <p class="hero__lead">I’m Adil Modan. I work with small businesses and individuals who want this done properly without hiring a whole team. You deal with me from the first call to the finished work.</p>
+        <div class="btn-row">
+          {{> btn-primary}}
+          <a class="btn btn--ghost-light btn--lg" href="#services">See what I do {{icon:arrow}}</a>
+        </div>
+      </div>
+
+      <div class="showcase" data-rotator data-reveal style="--d:120ms">
+        <div class="showcase__stage">
+          <div class="showcase__slide viz-panel viz-panel--web is-active" data-slide data-title="Websites" data-href="services/website-design.html">{{viz:web}}</div>
+          <div class="showcase__slide viz-panel viz-panel--ai" data-slide data-title="AI & tech consulting" data-href="services/ai-consulting.html">{{viz:ai}}</div>
+          <div class="showcase__slide viz-panel viz-panel--podcast" data-slide data-title="Podcast consulting" data-href="services/podcasts.html">{{viz:podcast}}</div>
+          <span class="example-tag example-tag--light showcase__tag">Example</span>
+          <div class="showcase__caption">
+            <a class="showcase__title" href="{{root}}services/website-design.html" data-caption><span data-caption-text>Websites</span>{{icon:arrow}}</a>
+            <div class="showcase__dashes" role="group" aria-label="Choose a service to preview">
+              <button type="button" class="is-active" aria-label="Websites" aria-pressed="true"><i></i></button>
+              <button type="button" aria-label="AI and tech consulting" aria-pressed="false"><i></i></button>
+              <button type="button" aria-label="Podcast consulting" aria-pressed="false"><i></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section class="section section--warm" id="services">
+    <div class="container">
+      <header class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">What I do</p>
+          <h2 class="h2">Three ways I can help.</h2>
+        </div>
+        <p class="lead">Most people come to me for one of these. Some need all three, and that’s easy too, since you’re working with the same person throughout.</p>
+      </header>
+
+      <div class="service-grid service-grid--three">
+        <article class="service-card" data-reveal>
+          <a class="service-card__link" href="{{root}}services/website-design.html">
+            <div class="service-card__media viz-panel viz-panel--web"><span class="example-tag">Example</span>{{viz:web}}</div>
+            <div class="service-card__body">
+              <h3 class="h3">Websites</h3>
+              <p>I design and build clean, quick websites for small businesses, nonprofits, and creators. When I’m done, you can update it yourself.</p>
+              <ul class="service-card__list">
+                <li>{{icon:check}}New sites and redesigns</li>
+                <li>{{icon:check}}Works well on phones</li>
+                <li>{{icon:check}}Easy for you to edit</li>
+                <li>{{icon:check}}Help with the words and photos</li>
+              </ul>
+              <div class="service-card__foot">
+                <span class="btn btn--outline btn--sm">More about websites {{icon:arrow}}</span>{{startingPrice:website-design}}
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="service-card" data-reveal style="--d:80ms">
+          <a class="service-card__link" href="{{root}}services/ai-consulting.html">
+            <div class="service-card__media viz-panel viz-panel--ai"><span class="example-tag">Example</span>{{viz:ai}}</div>
+            <div class="service-card__body">
+              <h3 class="h3">AI &amp; tech consulting</h3>
+              <p>I help businesses and individuals work out where AI actually saves time, then set it up. That includes personal AI agents that handle everyday tasks for you.</p>
+              <ul class="service-card__list">
+                <li>{{icon:check}}Paid consultation calls</li>
+                <li>{{icon:check}}Personal AI agent setup</li>
+                <li>{{icon:check}}AI tools for your business</li>
+                <li>{{icon:check}}Training for you or your team</li>
+              </ul>
+              <div class="service-card__foot">
+                <span class="btn btn--outline btn--sm">More about AI consulting {{icon:arrow}}</span>{{startingPrice:ai-consulting}}
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <article class="service-card" data-reveal style="--d:160ms">
+          <a class="service-card__link" href="{{root}}services/podcasts.html">
+            <div class="service-card__media viz-panel viz-panel--podcast"><span class="example-tag example-tag--light">Example</span>{{viz:podcast}}</div>
+            <div class="service-card__body">
+              <h3 class="h3">Podcast consulting</h3>
+              <p>I set up the behind-the-scenes side of a podcast and keep episodes going out, so you can focus on the conversation.</p>
+              <ul class="service-card__list">
+                <li>{{icon:check}}Podcast website and RSS feed</li>
+                <li>{{icon:check}}Spotify, Apple Podcasts, and YouTube</li>
+                <li>{{icon:check}}Uploading and publishing every episode</li>
+                <li>{{icon:check}}Clips for Instagram, TikTok, YouTube, and Facebook</li>
+              </ul>
+              <div class="service-card__foot">
+                <span class="btn btn--outline btn--sm">More about podcasts {{icon:arrow}}</span>{{startingPrice:podcasts}}
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <div class="packages-note packages-note--home" data-reveal>
+        <span class="packages-note__icon">{{icon:chat}}</span>
+        <div>
+          <h3 class="h4">Need something else?</h3>
+          <p>If you need other tech help, a company audio newsletter, or an internal podcast, send me a note and we’ll talk it through.</p>
+        </div>
+        <div class="packages-note__action">
+          <a class="btn btn--outline" href="{{root}}contact.html?package=Something%20else">Tell me about it {{icon:arrow}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section--dark work-band" id="work">
+    <div class="container">
+      <header class="section-head section-head--row" data-reveal>
+        <div>
+          <p class="eyebrow eyebrow--light">Recent work</p>
+          <h2 class="h2">A few websites I’ve built.</h2>
+        </div>
+        <a class="btn btn--ghost-light" href="{{root}}work.html">See all work {{icon:arrow}}</a>
+      </header>
+      <div class="work-grid work-grid--three" data-reveal>
+        {{work:carousel}}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  {{home:stages}}
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container about-teaser" data-reveal>
+      <div class="about-teaser__photo portrait portrait--sm">
+        <span class="placeholder-tag">Photo of Adil</span>
+        <span class="portrait__initials" aria-hidden="true">AM</span>
+      </div>
+      <div>
+        <p class="eyebrow">About me</p>
+        <h2 class="h2">Hi, I’m Adil.</h2>
+        <p class="lead">I started Modan Media Group because people kept asking me for help with the same few things. Their website was out of date. They’d heard AI could save them time but didn’t know where to start. Or they had a podcast idea that never got off the ground.</p>
+        <p class="lead">I like sorting those problems out, and I like doing it one-on-one.</p>
+        <div class="btn-row">
+          <a class="btn btn--outline" href="{{root}}about.html">More about me {{icon:arrow}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQS -->
+  {{home:faqs}}
+
+  <!-- CTA -->
+  {{> cta-founder}}

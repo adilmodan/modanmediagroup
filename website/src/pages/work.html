@@ -1,0 +1,57 @@
+<!--meta {"title": "Work", "description": "Websites Adil Modan has designed and built for a painting company, a community nonprofit, and a podcast in Sausalito and Marin County.", "nav": "work"} -->
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__copy" data-reveal>
+        <p class="eyebrow">Work</p>
+        <h1 class="h1">Recent work.</h1>
+        <p class="lead">A few websites I’ve designed and built: for a painting company, a community nonprofit, and a local podcast, all around Sausalito and Marin County.</p>
+      </div>
+      <!-- Placeholder notice, hidden for now:
+      <aside class="notice" data-reveal style="--d:80ms">
+        {{icon:file}}
+        <p><strong>Placeholder projects.</strong> These cards show the layout. Real projects, with client names and results, will replace them.</p>
+      </aside>
+      -->
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <!-- Service filters: uncomment once there is work in more than one service.
+      <div class="filters" role="group" aria-label="Filter work by service" data-filters data-reveal>
+        <button type="button" class="filter is-active" aria-pressed="true" data-filter="all">All work</button>
+        <button type="button" class="filter" aria-pressed="false" data-filter="podcasts">{{icon:mic}}Podcasts</button>
+        <button type="button" class="filter" aria-pressed="false" data-filter="website-design">{{icon:layout}}Websites</button>
+        <button type="button" class="filter" aria-pressed="false" data-filter="ai-consulting">{{icon:spark}}AI</button>
+      </div>
+      -->
+      <div class="work-grid" data-filter-grid>
+        {{work:grid}}
+      </div>
+      <p class="filters__empty" data-filter-empty hidden>No projects in this category yet.</p>
+    </div>
+  </section>
+
+  <!-- Podcast production spotlight: uncomment once there are real shows to list.
+  <section class="section section--dark" id="podcast-production">
+    <div class="container split">
+      <div class="split__copy" data-reveal>
+        <p class="eyebrow eyebrow--light">Podcast production</p>
+        <h2 class="h2">Shows we produce, start to finish.</h2>
+        <p class="lead">From the first format sketch to episodes on Apple Podcasts, Spotify, and YouTube. Planning, recording, editing, show notes, and clips, on a schedule that holds.</p>
+        <ul class="show-list">
+          <li><span class="show-list__art" aria-hidden="true">{{icon:mic}}</span><span><b>Show name</b><small>Placeholder · Host, topic, and episode count</small></span></li>
+          <li><span class="show-list__art" aria-hidden="true">{{icon:mic}}</span><span><b>Show name</b><small>Placeholder · Host, topic, and episode count</small></span></li>
+          <li><span class="show-list__art" aria-hidden="true">{{icon:mic}}</span><span><b>Show name</b><small>Placeholder · Host, topic, and episode count</small></span></li>
+        </ul>
+        <a class="btn btn--primary" href="{{root}}services/podcasts.html"><span>See podcast production</span><span class="btn__arrow">{{icon:arrow}}</span></a>
+      </div>
+      <div class="split__visual" data-reveal style="--d:120ms">
+        <div class="viz-panel viz-panel--podcast viz-panel--tall"><span class="example-tag example-tag--light">Example</span>{{viz:podcast}}</div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  {{> cta-founder}}

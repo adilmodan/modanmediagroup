@@ -1,0 +1,61 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="logo" href="{{root}}index.html" aria-label="Modan Media Group home">
+      {{> logo-mark}}
+      <span class="logo-text">Modan <span>Media Group</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--menu" data-menu>
+          <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="mega-services"{{nav:services}}>
+            Services {{icon:chevron}}
+          </button>
+          <div class="mega" id="mega-services">
+            <div class="mega__grid">
+              <a class="mega__item" href="{{root}}services/website-design.html">
+                <span class="mega__icon">{{icon:layout}}</span>
+                <span><span class="mega__title">Websites</span><span class="mega__desc">Clean, quick websites you can update yourself.</span></span>
+              </a>
+              <a class="mega__item" href="{{root}}services/ai-consulting.html">
+                <span class="mega__icon">{{icon:spark}}</span>
+                <span><span class="mega__title">AI &amp; tech consulting</span><span class="mega__desc">Consultation calls, personal AI agents, and business setup.</span></span>
+              </a>
+              <a class="mega__item" href="{{root}}services/podcasts.html">
+                <span class="mega__icon">{{icon:mic}}</span>
+                <span><span class="mega__title">Podcast consulting</span><span class="mega__desc">Setup, publishing, distribution, and clips.</span></span>
+              </a>
+            </div>
+            <a class="mega__foot" href="{{root}}contact.html">
+              <span><strong>Need something else?</strong> Tell me what you’re working on.</span>
+              {{icon:arrow}}
+            </a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="{{root}}work.html"{{nav:work}}>Work</a></li>
+        <li class="nav__item"><a class="nav__link" href="{{root}}about.html"{{nav:about}}>About</a></li>
+        <li class="nav__item"><a class="nav__link" href="{{root}}contact.html"{{nav:contact}}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="{{root}}contact.html"><span>Get in touch</span><span class="btn__arrow">{{icon:arrow}}</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <p class="mobile-menu__label">Services</p>
+    <a href="{{root}}services/website-design.html">{{icon:layout}}Websites</a>
+    <a href="{{root}}services/ai-consulting.html">{{icon:spark}}AI &amp; tech consulting</a>
+    <a href="{{root}}services/podcasts.html">{{icon:mic}}Podcast consulting</a>
+    <p class="mobile-menu__label">Company</p>
+    <a href="{{root}}work.html">Work</a>
+    <a href="{{root}}about.html">About</a>
+    <a href="{{root}}contact.html">Contact</a>
+    <a class="btn btn--primary btn--block" href="mailto:modanmediagroup@gmail.com"><span>modanmediagroup@gmail.com</span><span class="btn__arrow">{{icon:mail}}</span></a>
+  </div>
+</header>

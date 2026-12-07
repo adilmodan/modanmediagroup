@@ -1,0 +1,13 @@
+{
+  "name": "modan-media-group-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Modan Media Group website — static site, zero dependencies.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
